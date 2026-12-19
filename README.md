@@ -2,7 +2,7 @@
 
 A public directory of Namibia’s recruitment and job vacancy websites. Visitors discover platforms in one place; platform owners list their sites and respond to reviews; administrators approve everything before it goes public.
 
-**Stack:** React (Vite) · Node.js + Express · PostgreSQL · JWT · bcrypt · Cloudinary · Claude API (interview prep)
+**Stack:** React (Vite) · Node.js + Express · PostgreSQL · JWT · bcrypt · Cloudinary · Google API (interview prep)
 
 ## Features
 - Directory with search and category filters. Only **admin-approved** platforms are shown.
