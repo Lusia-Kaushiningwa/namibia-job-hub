@@ -29,8 +29,7 @@ export default function PlatformPage() {
   if (error) return <div className="msg">{error} <Link to="/">Back to directory</Link></div>;
   if (!p) return <p className="muted">Loading…</p>;
 
-  const isOwner = user?.role === "admin" || (user?.id === p.owner_id && user.role === "platform_owner");
-  const tender = p.hub === "tenders";
+  const isOwner = user?.id === p.owner_id && user.role === "platform_owner";
   const mine = reviews.find((r) => r.user_id === user?.id);
 
   return (

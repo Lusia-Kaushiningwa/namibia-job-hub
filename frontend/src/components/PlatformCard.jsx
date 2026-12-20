@@ -20,7 +20,7 @@ export default function PlatformCard({ p }) {
           {p.logo_url && <img className="logo" src={p.logo_url} alt="" />}
           <Link to={`/platforms/${p.id}`}>{p.name}</Link>
         </h3>
-        {fresh > 0 && <span className="badge" title={`New ${noun}s since your last visit`}>🔔 {fresh} new</span>}
+        {fresh > 0 && <span className="badge" title={`New ${noun}s since your last visit`}>🔔 {fresh} new</span>
       </div>
 
       <div className="rating small">

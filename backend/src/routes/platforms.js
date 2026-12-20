@@ -103,15 +103,13 @@ router.post("/", ...requireRole("platform_owner", "admin"), upload.single("logo"
 }));
 
 // Owner posts a vacancy update: this is what triggers the "new" badge for visitors.
-router.post("/:id/vacancies", ...requireRole("platform_owner", "admin"), wrap(async (req, res) => {
+router.post("/:id/vacancies", ...requireRole("platform_owner"), wrap(async (req, res) => {
   const title = clean(req.body.title, 140);
   const url = clean(req.body.url, 300);
   if (!title) throw new HttpError(400, "Enter the vacancy title.");
   if (url && !isHttpsUrl(url)) throw new HttpError(400, "The vacancy link must start with https://");
-  const own = req.user.role === "admin"
-    ? await query("SELECT 1 FROM platforms WHERE id = $1 AND status = 'approved'", [req.params.id])
-    : await query("SELECT 1 FROM platforms WHERE id = $1 AND owner_id = $2 AND status = 'approved'", [req.params.id, req.user.id]);
-  if (!own.rowCount) throw new HttpError(403, "You can only post to your own approved platforms.");
+  const own = await query("SELECT 1 FROM platforms WHERE id = $1 AND owner_id = $2 AND status = 'approved'", [req.params.id, req.user.id]);
+  if (!own.rowCount) throw new HttpError(403, "You can only post vacancies to your own approved platforms.");
   const { rows } = await query(
     "INSERT INTO vacancies (platform_id, title, url) VALUES ($1,$2,$3) RETURNING id, title, url, created_at",
     [req.params.id, title, url || null]
